@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\LoaiSanPham;
+use App\Http\Requests\LoaiSanPhamRequest;
+use App\Http\Requests\LoaiSanPhamUpDateRequest;
 use Illuminate\Http\Request;
 
 class LoaiSanPhamController extends Controller
@@ -15,7 +17,7 @@ class LoaiSanPhamController extends Controller
             'data'   => $data,
         ], 200);
     }
-    public function create(Request $request)
+    public function create(LoaiSanPhamRequest $request)
     {
         $data = LoaiSanPham::create([
             'ten' => $request->ten,
@@ -28,7 +30,7 @@ class LoaiSanPhamController extends Controller
             'message' => 'Thêm loại sản phẩm thành công',
         ], 200);
     }
-    public function update(Request $request)
+    public function update(LoaiSanPhamUpDateRequest $request)
     {
         $data = LoaiSanPham::where('id', $request->id)
             ->update([

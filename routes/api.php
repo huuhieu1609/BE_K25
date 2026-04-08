@@ -23,9 +23,9 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::post('/admin/login', [NhanVienController::class, 'login']);
-Route::get('/admin/check-token', [NhanVienController::class,'checkToken']);
-Route::get('/admin/logout', [NhanVienController::class,'logout']);
-Route::get('/admin/logout-all', [NhanVienController::class,'logoutAll']);
+Route::get('/admin/check-token', [NhanVienController::class, 'checkToken']);
+Route::get('/admin/logout', [NhanVienController::class, 'logout']);
+Route::get('/admin/logout-all', [NhanVienController::class, 'logoutAll']);
 
 Route::prefix('/admin')->middleware('')->group(function () {
     Route::prefix('chuc-vu')->group(function () {
@@ -33,7 +33,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [ChucVuController::class, 'create']);
         Route::put('/update', [ChucVuController::class, 'update']);
         Route::delete('/delete/{id}', [ChucVuController::class, 'delete']);
-        Route::delete('/change-status', [ChucVuController::class, 'changeStatus']);
+        Route::patch('/change-status', [ChucVuController::class, 'changeStatus']);
     });
 
     Route::prefix('nhan-vien')->group(function () {
@@ -48,6 +48,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [ChucNangController::class, 'create']);
         Route::put('/update', [ChucNangController::class, 'update']);
         Route::delete('/delete/{id}', [ChucNangController::class, 'delete']);
+        Route::patch('/change-status', [ChucNangController::class, 'changeStatus']);
     });
 
     Route::prefix('phan-quyen')->group(function () {
@@ -70,7 +71,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [KhachHangController::class, 'create']);
         Route::put('/update', [KhachHangController::class, 'update']);
         Route::delete('/delete/{id}', [KhachHangController::class, 'delete']);
-        Route::delete('/change-status', [KhachHangController::class, 'changeStatus']);
+        Route::patch('/change-status', [KhachHangController::class, 'changeStatus']);
     });
 
     Route::prefix('khuyen-mai')->group(function () {
@@ -78,7 +79,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [KhuyenMaiController::class, 'create']);
         Route::put('/update', [KhuyenMaiController::class, 'update']);
         Route::delete('/delete/{id}', [KhuyenMaiController::class, 'delete']);
-        Route::delete('/change-status', [KhuyenMaiController::class, 'changestatus']);
+        Route::patch('/change-status', [KhuyenMaiController::class, 'changeStatus']);
     });
 
     Route::prefix('kho')->group(function () {
@@ -86,7 +87,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [KhoController::class, 'create']);
         Route::put('/update', [KhoController::class, 'update']);
         Route::delete('/delete/{id}', [KhoController::class, 'delete']);
-        Route::put('/change-status', [KhoController::class, 'changeStatus']);
+        Route::patch('/change-status', [KhoController::class, 'changeStatus']);
     });
 
     Route::prefix('san-pham')->group(function () {
@@ -136,6 +137,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [KhuyenMaiSanPhamController::class, 'create']);
         Route::put('/update', [KhuyenMaiSanPhamController::class, 'update']);
         Route::delete('/delete/{id}', [KhuyenMaiSanPhamController::class, 'delete']);
+        Route::patch('/change-status', [KhuyenMaiSanPhamController::class, 'changeStatus']);
     });
 
     Route::prefix('chi-tiet-phieu-nhap')->group(function () {
@@ -152,11 +154,11 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::delete('/delete/{id}', [ChiTietHoaDonController::class, 'delete']);
     });
     // loai-san-pham
-     Route::prefix('loai-san-pham')->group(function () {
+    Route::prefix('loai-san-pham')->group(function () {
         Route::get('/', [LoaiSanPhamController::class, 'index']);
         Route::post('/create', [LoaiSanPhamController::class, 'create']);
         Route::put('/update', [LoaiSanPhamController::class, 'update']);
         Route::delete('/delete/{id}', [LoaiSanPhamController::class, 'delete']);
-        Route::put('/change-status', [LoaiSanPhamController::class, 'changeStatus']);
+        Route::patch('/change-status', [LoaiSanPhamController::class, 'changeStatus']);
     });
 });

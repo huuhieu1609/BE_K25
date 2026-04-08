@@ -18,6 +18,7 @@ class ChucNangUpDateRequest extends FormRequest
             'ten_chuc_nang'    => 'required|max:255',
             'url_chuc_nang'    => 'required|max:255',
             'method_chuc_nang' => 'required|max:10',
+            'tinh_trang'       => 'required|boolean',
         ];
     }
 
@@ -27,6 +28,8 @@ class ChucNangUpDateRequest extends FormRequest
             'id.required'            => 'ID không được để trống',
             'id.exists'              => 'ID không tồn tại',
             'ten_chuc_nang.required' => 'Tên chức năng không được để trống',
+            'tinh_trang.required'    => 'Tình trạng không được để trống',
+            'tinh_trang.boolean'     => 'Tình trạng phải là boolean',
         ];
     }
 }

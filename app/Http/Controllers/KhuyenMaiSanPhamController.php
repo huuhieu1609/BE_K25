@@ -61,4 +61,17 @@ class KhuyenMaiSanPhamController extends Controller
             'message' => 'Xóa khuyến mãi sản phẩm thành công',
         ], 200);
     }
+
+    public function changeStatus(Request $request)
+    {
+        $data = KhuyenMaiSanPham::where('id', $request->id)
+            ->update([
+                'tinh_trang' => $request->tinh_trang,
+            ]);
+        return response()->json([
+            'status' => 1,
+            'data'   => $data,
+            'message' => 'Cập nhật tình trạng khuyến mãi sản phẩm thành công',
+        ], 200);
+    }
 }

@@ -19,7 +19,7 @@ class KhuyenMaiController extends Controller
         ], 200);
     }
 
-    public function create(Request $request)
+    public function create(KhuyenMaiRequest $request)
     {
         $data = KhuyenMai::create([
             'ma_code'             => $request->ma_code,

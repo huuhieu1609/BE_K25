@@ -14,7 +14,7 @@ class KhuyenMaiSanPhamDeleteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => 'required|exists:khuyen_mai_san_phams,id',
+            'id' => 'required|integer|exists:khuyen_mai_san_phams,id',
         ];
     }
 
@@ -22,7 +22,8 @@ class KhuyenMaiSanPhamDeleteRequest extends FormRequest
     {
         return [
             'id.required' => 'ID không được để trống',
-            'id_exists'   => 'Khuyến mãi sản phẩm không tồn tại',
+            'id.integer'  => 'ID phải là số',
+            'id.exists'   => 'Khuyến mãi sản phẩm không tồn tại',
         ];
     }
 }

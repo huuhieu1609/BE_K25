@@ -12,5 +12,6 @@ class ChucNang extends Model
         'url_chuc_nang',
         'method_chuc_nang',
         'mo_ta_chuc_nang',
+        'tinh_trang',
     ];
 }

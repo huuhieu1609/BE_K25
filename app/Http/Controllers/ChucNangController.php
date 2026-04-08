@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\ChucNang;
 use App\Http\Requests\ChucNangRequest;
 use App\Http\Requests\ChucNangUpDateRequest;
-use App\Http\Requests\ChucNangDeleteRequest;
 use Illuminate\Http\Request;
 
 class ChucNangController extends Controller
@@ -26,6 +25,7 @@ class ChucNangController extends Controller
             'url_chuc_nang'    => $request->url_chuc_nang,
             'method_chuc_nang' => $request->method_chuc_nang,
             'mo_ta_chuc_nang'  => $request->mo_ta_chuc_nang,
+            'tinh_trang'       => $request->tinh_trang,
         ]);
         return response()->json([
             'status' => 1,
@@ -42,6 +42,7 @@ class ChucNangController extends Controller
                 'url_chuc_nang'    => $request->url_chuc_nang,
                 'method_chuc_nang' => $request->method_chuc_nang,
                 'mo_ta_chuc_nang'  => $request->mo_ta_chuc_nang,
+                'tinh_trang'       => $request->tinh_trang,
             ]);
         return response()->json([
             'status' => 1,
@@ -50,7 +51,7 @@ class ChucNangController extends Controller
         ], 200);
     }
 
-    public function delete(ChucNangDeleteRequest $request, $id)
+    public function delete(Request $request, $id)
     {
         $data = ChucNang::find($id);
         if (!$data) {
@@ -63,6 +64,27 @@ class ChucNangController extends Controller
         return response()->json([
             'status' => 1,
             'message' => 'Xóa chức năng thành công',
+        ], 200);
+    }
+
+    public function changeStatus(Request $request)
+    {
+        $data = ChucNang::find($request->id);
+
+        if (!$data) {
+            return response()->json([
+                'status' => 0,
+                'message' => 'Không tìm thấy chức năng',
+            ], 404);
+        }
+
+        $data->tinh_trang = $request->tinh_trang;
+        $data->save();
+
+        return response()->json([
+            'status' => 1,
+            'data' => $data,
+            'message' => 'Cập nhật trạng thái chức năng thành công',
         ], 200);
     }
 }

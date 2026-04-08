@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('url_chuc_nang');
             $table->string('method_chuc_nang');
             $table->string('mo_ta_chuc_nang')->nullable();
+            $table->integer('tinh_trang')->default(1);
             $table->timestamps();
         });
     }
