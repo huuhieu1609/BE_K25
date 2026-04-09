@@ -12,7 +12,9 @@ class CaLamViecController extends Controller
 {
     public function index()
     {
-        $data = CaLamViec::all();
+        $data = CaLamViec::join('nhan_viens', 'ca_lam_viecs.nhan_vien_id', '=', 'nhan_viens.id')
+            ->select('ca_lam_viecs.*', 'nhan_viens.ho_va_ten')
+            ->get();
         return response()->json([
             'status' => 1,
             'data'   => $data,
@@ -58,7 +60,7 @@ class CaLamViecController extends Controller
         ], 200);
     }
 
-    public function delete(CaLamViecDeleteRequest $request, $id)
+    public function delete(Request   $request, $id)
     {
         $data = CaLamViec::find($id);
         if (!$data) {
@@ -72,5 +74,21 @@ class CaLamViecController extends Controller
             'status' => 1,
             'message' => 'Xóa ca làm việc thành công',
         ], 200);
+    }
+
+     public function changeStatus(Request $request){
+        $caLamViec = CaLamViec::find($request->id);
+        if(!$caLamViec){
+            return response()->json([
+                'status'=> 0,
+                'message'=> 'Không tìm thấy ca làm việc'
+            ],404);
+        }
+        $caLamViec->trang_thai = $request->trang_thai;
+        $caLamViec->save();
+        return response()->json([
+            'status'=> 1,
+            'message'=> 'Cập nhật trạng thái thành công'
+        ],200);
     }
 }

@@ -22,10 +22,10 @@ class NhanVienUpDateRequest extends FormRequest
             'hash_password' => 'nullable',
             'dia_chi'       => 'required|string',
             'ngay_sinh'     => 'required|date',
-            'gioi_tinh'     => 'required|in:Nam,Nu,Khac',
+            'gioi_tinh'     => 'required',
             'tinh_trang'    => 'required|in:0,1',
             'id_chuc_vu'    => 'required|exists:chuc_vus,id',
-            'is_master'     => 'required|in:0,1',
+            'is_master'     => 'nullable|in:0,1',
         ];
     }
 

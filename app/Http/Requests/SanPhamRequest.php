@@ -24,17 +24,22 @@ class SanPhamRequest extends FormRequest
             'gia_ban_mac_dinh'    => 'required|numeric|min:0',
             'ton_toi_thieu'       => 'required|integer|min:0',
             'trang_thai'          => 'required|in:0,1',
+            'id_loai_san_pham'    => 'required|exists:loai_san_phams,id',
+            'mo_ta'               => 'nullable|string',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'ten_san_pham.required' => 'Tên sản phẩm không được để trống',
-            'quan_ly_lo.required'   => 'Quản lý lô không được để trống',
-            'thue_vat.numeric'      => 'Thuế VAT phải là số',
-            'gia_nhap_mac_dinh.min' => 'Giá nhập mặc định không được âm',
-            'gia_ban_mac_dinh.min'  => 'Giá bán mặc định không được âm',
+            'ten_san_pham.required'     => 'Tên sản phẩm không được để trống',
+            'quan_ly_lo.required'       => 'Quản lý lô không được để trống',
+            'quan_ly_serial.required'   => 'Quản lý Serial không được để trống',
+            'thue_vat.numeric'          => 'Thuế VAT phải là số',
+            'gia_nhap_mac_dinh.min'     => 'Giá nhập mặc định không được âm',
+            'gia_ban_mac_dinh.min'      => 'Giá bán mặc định không được âm',
+            'id_loai_san_pham.required' => 'Vui lòng chọn loại sản phẩm',
+            'id_loai_san_pham.exists'   => 'Loại sản phẩm không tồn tại',
         ];
     }
 }

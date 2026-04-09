@@ -25,6 +25,8 @@ class SanPhamUpDateRequest extends FormRequest
             'gia_ban_mac_dinh'    => 'required|numeric|min:0',
             'ton_toi_thieu'       => 'required|integer|min:0',
             'trang_thai'          => 'required|in:0,1',
+            'id_loai_san_pham'    => 'required|exists:loai_san_phams,id',
+            'mo_ta'               => 'nullable|string',
         ];
     }
 

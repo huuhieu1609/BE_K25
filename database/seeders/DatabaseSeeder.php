@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             ChucNangSeeder::class,
             ChucVuSeeder::class,
             LoaiSanPhamSeeder::class,
+            SanPhamSeeder::class,
             KhuyenMaiSeeder::class,
             KhoSeeder::class,
             KhachHangSeeder::class,

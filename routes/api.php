@@ -41,6 +41,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [NhanVienController::class, 'create']);
         Route::put('/update', [NhanVienController::class, 'update']);
         Route::delete('/delete/{id}', [NhanVienController::class, 'delete']);
+        Route::patch('/change-status', [NhanVienController::class, 'changeStatus']);
     });
 
     Route::prefix('chuc-nang')->group(function () {
@@ -95,6 +96,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [SanPhamController::class, 'create']);
         Route::put('/update', [SanPhamController::class, 'update']);
         Route::delete('/delete/{id}', [SanPhamController::class, 'delete']);
+        Route::patch('/change-status', [SanPhamController::class, 'changeStatus']);
     });
 
     Route::prefix('ca-lam-viec')->group(function () {
@@ -102,6 +104,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [CaLamViecController::class, 'create']);
         Route::put('/update', [CaLamViecController::class, 'update']);
         Route::delete('/delete/{id}', [CaLamViecController::class, 'delete']);
+        Route::patch('/change-status', [CaLamViecController::class, 'changeStatus']);
     });
 
     Route::prefix('phieu-nhap')->group(function () {
@@ -130,6 +133,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::post('/create', [TonKhoController::class, 'create']);
         Route::put('/update', [TonKhoController::class, 'update']);
         Route::delete('/delete/{id}', [TonKhoController::class, 'delete']);
+        Route::patch('/change-status', [TonKhoController::class, 'changeStatus']);
     });
 
     Route::prefix('khuyen-mai-san-pham')->group(function () {

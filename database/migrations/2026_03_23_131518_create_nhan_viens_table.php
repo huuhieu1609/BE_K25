@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('hash_password')->nullable();
             $table->string('dia_chi');
             $table->string('ngay_sinh');
-            $table->string('gioi_tinh')->comment('0: Nam, 1: Nu, 2: Khac');
+            $table->string('gioi_tinh')->comment('1: Nam, 0: Nu, 2: Khac');
             $table->string('tinh_trang')->default(1)->comment('1: active, 0: inactive');
             $table->string('id_chuc_vu')->default(0)->comment('0: Nhan vien, 1: Quan ly');
             $table->string('is_master')->default(0)->comment('0: không phải master, 1: là master');

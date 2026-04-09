@@ -12,7 +12,10 @@ class TonKhoController extends Controller
 {
     public function index()
     {
-        $data = TonKho::all();
+        $data = TonKho::join('khos', 'ton_khos.id_kho', '=', 'khos.id')
+            ->join('san_phams', 'ton_khos.id_san_pham', '=', 'san_phams.id')
+            ->select('ton_khos.*', 'khos.ten as ten_kho', 'san_phams.ten_san_pham as ten_san_pham')
+            ->get();
         return response()->json([
             'status' => 1,
             'data'   => $data,
@@ -48,7 +51,7 @@ class TonKhoController extends Controller
         ], 200);
     }
 
-    public function delete(TonKhoDeleteRequest $request, $id)
+    public function delete(Request $request, $id)
     {
         $data = TonKho::find($id);
         if (!$data) {
@@ -61,6 +64,19 @@ class TonKhoController extends Controller
         return response()->json([
             'status' => 1,
             'message' => 'Xóa tồn kho thành công',
+        ], 200);
+    }
+
+    public function changeStatus(Request $request)
+    {
+        $data = TonKho::where('id', $request->id)
+            ->update([
+                'trang_thai' => $request->trang_thai,
+            ]);
+        return response()->json([
+            'status' => 1,
+            'data'   => $data,
+            'message' => 'Cập nhật trạng thái tồn kho thành công',
         ], 200);
     }
 }

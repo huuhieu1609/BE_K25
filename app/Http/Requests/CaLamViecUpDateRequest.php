@@ -14,11 +14,15 @@ class CaLamViecUpDateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id'           => 'required|exists:ca_lam_viecs,id',
-            'nhan_vien_id' => 'required|exists:nhan_viens,id',
-            'gio_dong'     => 'nullable|date_format:H:i:s',
-            'tien_ket_ca'  => 'nullable|numeric|min:0',
-            'ghi_chu'      => 'nullable',
+            'id'            => 'required|exists:ca_lam_viecs,id',
+            'nhan_vien_id'  => 'required|exists:nhan_viens,id',
+            'gio_mo'        => 'nullable',
+            'gio_dong'      => 'nullable',
+            'tien_dau_ca'   => 'nullable|numeric|min:0',
+            'tien_ket_ca'   => 'nullable|numeric|min:0',
+            'chenh_lech'    => 'nullable|numeric',
+            'ghi_chu'       => 'nullable',
+            'trang_thai'    => 'nullable|in:0,1',
         ];
     }
 

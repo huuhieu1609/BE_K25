@@ -20,7 +20,7 @@ class NhanVienCreateRequest extends FormRequest
             'password'      => 'required|min:6|string',
             'dia_chi'       => 'required|string',
             'ngay_sinh'     => 'required|date',
-            'gioi_tinh'     => 'required|in:Nam,Nu,Khac',
+            'gioi_tinh'     => 'required',
             'tinh_trang'    => 'required|in:0,1',
             'id_chuc_vu'    => 'required|exists:chuc_vus,id',
             'is_master'     => 'nullable|in:0,1',
@@ -48,7 +48,7 @@ class NhanVienCreateRequest extends FormRequest
             'ngay_sinh.required'        => 'Ngày sinh không được để trống',
             'ngay_sinh.date'            => 'Ngày sinh không đúng định dạng',
             'gioi_tinh.required'        => 'Giới tính không được để trống',
-            'gioi_tinh.in'              => 'Giới tính không hợp lệ',
+      
             'tinh_trang.required'       => 'Tình trạng không được để trống',
             'tinh_trang.in'             => 'Tình trạng không hợp lệ',
             'id_chuc_vu.required'       => 'Chức vụ không được để trống',

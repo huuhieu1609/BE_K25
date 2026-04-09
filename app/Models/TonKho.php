@@ -15,5 +15,6 @@ class TonKho extends Model
         'id_kho',
         'id_san_pham',
         'so_luong',
+        'trang_thai',
     ];
 }

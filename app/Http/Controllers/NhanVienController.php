@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Auth;
 class NhanVienController extends Controller
 {
     public function index(){
-        $nhanVien = NhanVien::all();
+        $nhanVien = NhanVien::join('chuc_vus','nhan_viens.id_chuc_vu','=','chuc_vus.id')
+                             ->select('nhan_viens.*','chuc_vus.ten_chuc_vu')
+                             ->get();
         return response()->json([
             'status' => 1,
             'data'   =>$nhanVien
@@ -31,7 +33,7 @@ class NhanVienController extends Controller
             'gioi_tinh'     => $request->gioi_tinh,
             'tinh_trang'    => $request->tinh_trang,
             'id_chuc_vu'    => $request->id_chuc_vu,
-            'is_master'     => $request->is_master,
+            'is_master'     => 0,
         ]);
         return response()->json([
             'status' => 1,
@@ -40,18 +42,18 @@ class NhanVienController extends Controller
         ], 200);
     }
 
-    public function delete(NhanVienDeleteRequest $request, $id){
+    public function delete(Request $request, $id){
         $nhanVien = NhanVien::find($id);
         if(!$nhanVien){
             return response() ->json([
                 'status' => 0,
-                'message'=> 'không tìm thấy nhân viên ' . $request->ho_va_ten,
+                'message'=> 'không tìm thấy nhân viên',
             ],404);
         }
         $nhanVien->delete();
         return response()->json([
             'status' => 1,
-            'message'=> 'Xóa thành công nhân viên ' . $request->ho_va_ten,
+            'message'=> 'Xóa thành công nhân viên ' . $nhanVien->ho_va_ten,
         ],200);
     }
 
@@ -67,7 +69,7 @@ class NhanVienController extends Controller
             'gioi_tinh'     => $request->gioi_tinh,
             'tinh_trang'    => $request->tinh_trang,
             'id_chuc_vu'    => $request->id_chuc_vu,
-            'is_master'     => $request->is_master,
+            'is_master'     => 0,
         ]);
         return response()->json([
             'status' => 1,
@@ -146,5 +148,20 @@ class NhanVienController extends Controller
                 'message'=> 'Đăng xuất thất bại'
             ],401);
         }
+    }
+    public function changeStatus(Request $request){
+        $nhanVien = NhanVien::find($request->id);
+        if(!$nhanVien){
+            return response()->json([
+                'status'=> 0,
+                'message'=> 'Không tìm thấy nhân viên'
+            ],404);
+        }
+        $nhanVien->tinh_trang = $request->tinh_trang;
+        $nhanVien->save();
+        return response()->json([
+            'status'=> 1,
+            'message'=> 'Cập nhật trạng thái thành công'
+        ],200);
     }
 }

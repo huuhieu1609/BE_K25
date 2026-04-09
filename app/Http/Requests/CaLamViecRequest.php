@@ -15,7 +15,7 @@ class CaLamViecRequest extends FormRequest
     {
         return [
             'nhan_vien_id'  => 'required|exists:nhan_viens,id',
-            'gio_mo'        => 'required|date_format:H:i:s',
+            'gio_mo'        => 'required',
             'tien_dau_ca'   => 'required|numeric|min:0',
             'tien_ket_ca'   => 'nullable|numeric|min:0',
             'chenh_lech'    => 'nullable|numeric|min:0',
@@ -27,13 +27,10 @@ class CaLamViecRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nhan_vien_id.required' => 'ID nhân viên không được để trống',
-            'nhan_vien_id.exists'   => 'ID nhân viên không tồn tại',
+            'nhan_vien_id.required' => 'Nhân viên không được để trống',
+            'nhan_vien_id.exists'   => 'Nhân viên không tồn tại',
             'gio_mo.required'       => 'Giờ mở ca không được để trống',
             'tien_dau_ca.required'  => 'Tiền đầu ca không được để trống',
-            'tien_ket_ca.required'  => 'Tiền kết ca không được để trống',
-            'chenh_lech.required'   => 'Chênh lệch không được để trống',
-            'ghi_chu.required'      => 'Ghi chú không được để trống',
             'trang_thai.required'   => 'Trạng thái không được để trống',
             'trang_thai.in'         => 'Trạng thái không hợp lệ',
         ];

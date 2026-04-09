@@ -13,6 +13,8 @@ class SanPham extends Model
 
     protected $fillable = [
         'ten_san_pham',
+        'id_loai_san_pham',
+        'mo_ta',
         'hinh_anh',
         'don_vi_tinh',
         'quan_ly_lo',

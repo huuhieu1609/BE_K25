@@ -12,7 +12,9 @@ class SanPhamController extends Controller
 {
     public function index()
     {
-        $data = SanPham::all();
+        $data = SanPham::join('loai_san_phams', 'san_phams.id_loai_san_pham', '=', 'loai_san_phams.id')
+            ->select('san_phams.*', 'loai_san_phams.ten')
+            ->get();
         return response()->json([
             'status' => 1,
             'data'   => $data,
@@ -32,6 +34,8 @@ class SanPhamController extends Controller
             'gia_ban_mac_dinh'  => $request->gia_ban_mac_dinh,
             'ton_toi_thieu'     => $request->ton_toi_thieu,
             'trang_thai'        => $request->trang_thai,
+            'id_loai_san_pham'  => $request->id_loai_san_pham,
+            'mo_ta'             => $request->mo_ta,
         ]);
         return response()->json([
             'status' => 1,
@@ -54,6 +58,8 @@ class SanPhamController extends Controller
                 'gia_ban_mac_dinh'  => $request->gia_ban_mac_dinh,
                 'ton_toi_thieu'     => $request->ton_toi_thieu,
                 'trang_thai'        => $request->trang_thai,
+                'id_loai_san_pham'  => $request->id_loai_san_pham,
+                'mo_ta'             => $request->mo_ta,
             ]);
         return response()->json([
             'status' => 1,
@@ -62,7 +68,7 @@ class SanPhamController extends Controller
         ], 200);
     }
 
-    public function delete(SanPhamDeleteRequest $request, $id)
+    public function delete(Request  $request, $id)
     {
         $data = SanPham::find($id);
         if (!$data) {
@@ -75,6 +81,19 @@ class SanPhamController extends Controller
         return response()->json([
             'status' => 1,
             'message' => 'Xóa sản phẩm thành công',
+        ], 200);
+    }
+
+    public function changeStatus(Request $request)
+    {
+        $data = SanPham::where('id', $request->id)
+            ->update([
+                'trang_thai' => $request->trang_thai,
+            ]);
+        return response()->json([
+            'status' => 1,
+            'data'   => $data,
+            'message' => 'Cập nhật trạng thái sản phẩm thành công',
         ], 200);
     }
 }
