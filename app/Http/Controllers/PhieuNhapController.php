@@ -98,34 +98,32 @@ class PhieuNhapController extends Controller
         ], 200);
     }
 
-    public function create(Request $request)
+    public function create(PhieuNhapRequest $request)
     {
         return $this->store($request);
     }
 
     public function store(PhieuNhapRequest $request)
     {
-        $validated = $request->validated();
-
         $phieuNhap = PhieuNhap::create([
-            'id_kho' => $validated['id_kho'],
-            'id_nha_cung_cap' => $validated['id_nha_cung_cap'],
-            'id_nhan_vien' => $validated['id_nhan_vien'],
-            'ma_phieu' => $validated['ma_phieu'],
-            'ngay_nhap' => $validated['ngay_nhap'],
+            'id_kho' => $request->id_kho,
+            'id_nha_cung_cap' => $request->id_nha_cung_cap,
+            'id_nhan_vien' => $request->id_nhan_vien,
+            'ma_phieu' => $request->ma_phieu,
+            'ngay_nhap' => $request->ngay_nhap,
             'tong_tien_hang' => 0,
-            'chiet_khau' => $validated['chiet_khau'] ?? 0,
-            'thue_vat' => $validated['thue_vat'] ?? 0,
+            'chiet_khau' => $request->chiet_khau ?? 0,
+            'thue_vat' => $request->thue_vat ?? 0,
             'tong_thanh_toan' => 0,
-            'da_thanh_toan' => $validated['da_thanh_toan'] ?? 0,
+            'da_thanh_toan' => $request->da_thanh_toan ?? 0,
             'con_no' => 0,
-            'trang_thai' => $validated['trang_thai'] ?? 1,
-            'ghi_chu' => $validated['ghi_chu'] ?? null,
+            'trang_thai' => $request->trang_thai ?? 1,
+            'ghi_chu' => $request->ghi_chu ?? null,
         ]);
 
         $tongTienHang = 0;
 
-        foreach ($validated['chi_tiet'] as $item) {
+        foreach ($request->chi_tiet as $item) {
             $thanhTien = $item['so_luong'] * $item['don_gia'];
 
             ChiTietPhieuNhap::create([
@@ -164,8 +162,6 @@ class PhieuNhapController extends Controller
     {
         $id = $id ?? $request->id;
 
-        $validated = $request->validated();
-
         $phieuNhap = PhieuNhap::find($id);
 
         if (!$phieuNhap) {
@@ -177,16 +173,16 @@ class PhieuNhapController extends Controller
 
         // 1. Update phiếu nhập
         $phieuNhap->update([
-            'id_kho' => $validated['id_kho'],
-            'id_nha_cung_cap' => $validated['id_nha_cung_cap'],
-            'id_nhan_vien' => $validated['id_nhan_vien'],
-            'ma_phieu' => $validated['ma_phieu'],
-            'ngay_nhap' => $validated['ngay_nhap'],
-            'chiet_khau' => $validated['chiet_khau'] ?? 0,
-            'thue_vat' => $validated['thue_vat'] ?? 0,
-            'da_thanh_toan' => $validated['da_thanh_toan'] ?? 0,
-            'trang_thai' => $validated['trang_thai'] ?? 1,
-            'ghi_chu' => $validated['ghi_chu'] ?? null,
+            'id_kho' => $request->id_kho,
+            'id_nha_cung_cap' => $request->id_nha_cung_cap,
+            'id_nhan_vien' => $request->id_nhan_vien,
+            'ma_phieu' => $request->ma_phieu,
+            'ngay_nhap' => $request->ngay_nhap,
+            'chiet_khau' => $request->chiet_khau ?? 0,
+            'thue_vat' => $request->thue_vat ?? 0,
+            'da_thanh_toan' => $request->da_thanh_toan ?? 0,
+            'trang_thai' => $request->trang_thai ?? 1,
+            'ghi_chu' => $request->ghi_chu ?? null,
         ]);
 
         // 2. Xóa chi tiết cũ
@@ -195,7 +191,7 @@ class PhieuNhapController extends Controller
         $tongTienHang = 0;
 
         // 3. Thêm lại chi tiết
-        foreach ($validated['chi_tiet'] as $item) {
+        foreach ($request->chi_tiet as $item) {
             $thanhTien = $item['so_luong'] * $item['don_gia'];
 
             ChiTietPhieuNhap::create([
