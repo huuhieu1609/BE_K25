@@ -2,82 +2,251 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PhieuNhap;
 use App\Http\Requests\PhieuNhapRequest;
 use App\Http\Requests\PhieuNhapUpDateRequest;
-use App\Http\Requests\PhieuNhapDeleteRequest;
+use App\Models\PhieuNhap;
+use App\Models\ChiTietPhieuNhap;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PhieuNhapController extends Controller
 {
     public function index()
     {
-        $data = PhieuNhap::all();
+        $phieuNhap = PhieuNhap::join('chi_tiet_phieu_nhaps', 'phieu_nhaps.id', '=', 'chi_tiet_phieu_nhaps.id_phieu_nhap')
+            ->join('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
+            ->join('san_phams', 'chi_tiet_phieu_nhaps.id_san_pham', '=', 'san_phams.id')
+            ->select('phieu_nhaps.*', 'chi_tiet_phieu_nhaps.*', 'san_phams.*')
+            ->get();
+
+
         return response()->json([
             'status' => 1,
-            'data'   => $data,
+            'data'   => $phieuNhap,
         ], 200);
     }
 
-    public function create(PhieuNhapRequest $request)
+    public function chiTietPhieuNhap($id)
     {
-        $data = PhieuNhap::create([
-            'id_kho'           => $request->id_kho,
-            'id_nha_cung_cap'  => $request->id_nha_cung_cap,
-            'id_nhan_vien'     => $request->id_nhan_vien,
-            'ma_phieu'         => $request->ma_phieu,
-            'ngay_nhap'        => $request->ngay_nhap,
-            'tong_tien_hang'   => $request->tong_tien_hang,
-            'chiet_khau'       => $request->chiet_khau,
-            'thue_vat'         => $request->thue_vat,
-            'tong_thanh_toan'  => $request->tong_thanh_toan,
-            'da_thanh_toan'    => $request->da_thanh_toan,
-            'con_no'           => $request->con_no,
-            'trang_thai'       => $request->trang_thai,
-            'ghi_chu'          => $request->ghi_chu,
-        ]);
+        $phieuNhap = PhieuNhap::join('khos', 'phieu_nhaps.id_kho', '=', 'khos.id')
+            ->join('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
+            ->join('nhan_viens', 'phieu_nhaps.id_nhan_vien', '=', 'nhan_viens.id')
+            ->select(
+                'phieu_nhaps.*',
+                'khos.ten as ten_kho',
+                'nha_cung_caps.ten as ten_nha_cung_cap',
+                'nhan_viens.ho_va_ten as ten_nhan_vien'
+            )
+            ->where('phieu_nhaps.id', $id)
+            ->first();
+
+        if (!$phieuNhap) {
+            return response()->json([
+                'status' => 0,
+                'message' => 'Không tìm thấy phiếu nhập',
+            ], 404);
+        }
+
+        $chiTiet = ChiTietPhieuNhap::join('san_phams', 'chi_tiet_phieu_nhaps.id_san_pham', '=', 'san_phams.id')
+            ->select(
+                'chi_tiet_phieu_nhaps.*',
+                'san_phams.id as san_pham_id',
+                'san_phams.ten_san_pham as san_pham_ten'
+            )
+            ->where('chi_tiet_phieu_nhaps.id_phieu_nhap', $id)
+            ->orderBy('chi_tiet_phieu_nhaps.id')
+            ->get();
+
+        $phieuNhapDayDu = [
+            'id' => $phieuNhap->id,
+            'id_kho' => $phieuNhap->id_kho,
+            'id_nha_cung_cap' => $phieuNhap->id_nha_cung_cap,
+            'id_nhan_vien' => $phieuNhap->id_nhan_vien,
+            'ma_phieu' => $phieuNhap->ma_phieu,
+            'ngay_nhap' => $phieuNhap->ngay_nhap,
+            'tong_tien_hang' => $phieuNhap->tong_tien_hang,
+            'chiet_khau' => $phieuNhap->chiet_khau,
+            'thue_vat' => $phieuNhap->thue_vat,
+            'tong_thanh_toan' => $phieuNhap->tong_thanh_toan,
+            'da_thanh_toan' => $phieuNhap->da_thanh_toan,
+            'con_no' => $phieuNhap->con_no,
+            'trang_thai' => $phieuNhap->trang_thai,
+            'ghi_chu' => $phieuNhap->ghi_chu,
+            'created_at' => $phieuNhap->created_at,
+            'updated_at' => $phieuNhap->updated_at,
+        ];
+
         return response()->json([
             'status' => 1,
-            'data'   => $data,
+            'data'   => [
+                'phieu_nhap' => $phieuNhapDayDu,
+                'kho' => [
+                    'id' => $phieuNhap->id_kho,
+                    'ten' => $phieuNhap->ten_kho,
+                ],
+                'nha_cung_cap' => [
+                    'id' => $phieuNhap->id_nha_cung_cap,
+                    'ten' => $phieuNhap->ten_nha_cung_cap,
+                ],
+                'nhan_vien' => [
+                    'id' => $phieuNhap->id_nhan_vien,
+                    'ten' => $phieuNhap->ten_nhan_vien,
+                ],
+
+            ],
+            'chi_tiet' => $chiTiet,
+        ], 200);
+    }
+
+    public function create(Request $request)
+    {
+        return $this->store($request);
+    }
+
+    public function store(PhieuNhapRequest $request)
+    {
+        $validated = $request->validated();
+
+        $phieuNhap = PhieuNhap::create([
+            'id_kho' => $validated['id_kho'],
+            'id_nha_cung_cap' => $validated['id_nha_cung_cap'],
+            'id_nhan_vien' => $validated['id_nhan_vien'],
+            'ma_phieu' => $validated['ma_phieu'],
+            'ngay_nhap' => $validated['ngay_nhap'],
+            'tong_tien_hang' => 0,
+            'chiet_khau' => $validated['chiet_khau'] ?? 0,
+            'thue_vat' => $validated['thue_vat'] ?? 0,
+            'tong_thanh_toan' => 0,
+            'da_thanh_toan' => $validated['da_thanh_toan'] ?? 0,
+            'con_no' => 0,
+            'trang_thai' => $validated['trang_thai'] ?? 1,
+            'ghi_chu' => $validated['ghi_chu'] ?? null,
+        ]);
+
+        $tongTienHang = 0;
+
+        foreach ($validated['chi_tiet'] as $item) {
+            $thanhTien = $item['so_luong'] * $item['don_gia'];
+
+            ChiTietPhieuNhap::create([
+                'id_phieu_nhap' => $phieuNhap->id,
+                'id_san_pham' => $item['id_san_pham'],
+                'id_lo_hang' => $item['id_lo_hang'] ?? null,
+                'so_luong' => $item['so_luong'],
+                'don_gia' => $item['don_gia'],
+                'chiet_khau' => $item['chiet_khau'] ?? 0,
+                'thue_vat' => $item['thue_vat'] ?? 0,
+                'thanh_tien' => $thanhTien,
+                'ghi_chu' => $item['ghi_chu'] ?? null,
+            ]);
+
+            $tongTienHang += $thanhTien;
+        }
+
+        $tongThanhToan = $tongTienHang
+            - $phieuNhap->chiet_khau
+            + $phieuNhap->thue_vat;
+
+        $phieuNhap->update([
+            'tong_tien_hang' => $tongTienHang,
+            'tong_thanh_toan' => $tongThanhToan,
+            'con_no' => $tongThanhToan - $phieuNhap->da_thanh_toan,
+        ]);
+
+        return response()->json([
+            'status' => 1,
+            'data' => ['id' => $phieuNhap->id],
             'message' => 'Thêm phiếu nhập thành công',
         ], 200);
     }
 
-    public function update(PhieuNhapUpDateRequest $request)
+    public function update(PhieuNhapUpDateRequest $request, $id = null)
     {
-        $data = PhieuNhap::where('id', $request->id)
-            ->update([
-                'id_kho'           => $request->id_kho,
-                'id_nha_cung_cap'  => $request->id_nha_cung_cap,
-                'id_nhan_vien'     => $request->id_nhan_vien,
-                'ma_phieu'         => $request->ma_phieu,
-                'ngay_nhap'        => $request->ngay_nhap,
-                'tong_tien_hang'   => $request->tong_tien_hang,
-                'chiet_khau'       => $request->chiet_khau,
-                'thue_vat'         => $request->thue_vat,
-                'tong_thanh_toan'  => $request->tong_thanh_toan,
-                'da_thanh_toan'    => $request->da_thanh_toan,
-                'con_no'           => $request->con_no,
-                'trang_thai'       => $request->trang_thai,
-                'ghi_chu'          => $request->ghi_chu,
+        $id = $id ?? $request->id;
+
+        $validated = $request->validated();
+
+        $phieuNhap = PhieuNhap::find($id);
+
+        if (!$phieuNhap) {
+            return response()->json([
+                'status' => 0,
+                'message' => 'Không tìm thấy phiếu nhập',
+            ], 404);
+        }
+
+        // 1. Update phiếu nhập
+        $phieuNhap->update([
+            'id_kho' => $validated['id_kho'],
+            'id_nha_cung_cap' => $validated['id_nha_cung_cap'],
+            'id_nhan_vien' => $validated['id_nhan_vien'],
+            'ma_phieu' => $validated['ma_phieu'],
+            'ngay_nhap' => $validated['ngay_nhap'],
+            'chiet_khau' => $validated['chiet_khau'] ?? 0,
+            'thue_vat' => $validated['thue_vat'] ?? 0,
+            'da_thanh_toan' => $validated['da_thanh_toan'] ?? 0,
+            'trang_thai' => $validated['trang_thai'] ?? 1,
+            'ghi_chu' => $validated['ghi_chu'] ?? null,
+        ]);
+
+        // 2. Xóa chi tiết cũ
+        ChiTietPhieuNhap::where('id_phieu_nhap', $id)->delete();
+
+        $tongTienHang = 0;
+
+        // 3. Thêm lại chi tiết
+        foreach ($validated['chi_tiet'] as $item) {
+            $thanhTien = $item['so_luong'] * $item['don_gia'];
+
+            ChiTietPhieuNhap::create([
+                'id_phieu_nhap' => $id,
+                'id_san_pham' => $item['id_san_pham'],
+                'id_lo_hang' => $item['id_lo_hang'] ?? null,
+                'so_luong' => $item['so_luong'],
+                'don_gia' => $item['don_gia'],
+                'chiet_khau' => $item['chiet_khau'] ?? 0,
+                'thue_vat' => $item['thue_vat'] ?? 0,
+                'thanh_tien' => $thanhTien,
+                'ghi_chu' => $item['ghi_chu'] ?? null,
             ]);
+
+            $tongTienHang += $thanhTien;
+        }
+
+        // 4. Cập nhật tổng tiền
+        $tongThanhToan = $tongTienHang
+            - $phieuNhap->chiet_khau
+            + $phieuNhap->thue_vat;
+
+        $phieuNhap->update([
+            'tong_tien_hang' => $tongTienHang,
+            'tong_thanh_toan' => $tongThanhToan,
+            'con_no' => $tongThanhToan - $phieuNhap->da_thanh_toan,
+        ]);
+
         return response()->json([
             'status' => 1,
-            'data'   => $data,
+            'data' => ['id' => $id],
             'message' => 'Cập nhật phiếu nhập thành công',
         ], 200);
     }
 
-    public function delete(PhieuNhapDeleteRequest $request, $id)
+    public function delete(Request $request, $id)
     {
         $data = PhieuNhap::find($id);
+
         if (!$data) {
             return response()->json([
                 'status' => 0,
                 'message' => 'Không tìm thấy phiếu nhập',
             ], 404);
         }
-        $data->delete();
+
+        DB::transaction(function () use ($id, $data) {
+            DB::table('chi_tiet_phieu_nhaps')->where('id_phieu_nhap', $id)->delete();
+            $data->delete();
+        });
+
         return response()->json([
             'status' => 1,
             'message' => 'Xóa phiếu nhập thành công',

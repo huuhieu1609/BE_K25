@@ -109,8 +109,12 @@ Route::prefix('/admin')->middleware('')->group(function () {
 
     Route::prefix('phieu-nhap')->group(function () {
         Route::get('/', [PhieuNhapController::class, 'index']);
+        Route::get('/{id}', [PhieuNhapController::class, 'chiTietPhieuNhap']);
+
         Route::post('/create', [PhieuNhapController::class, 'create']);
+        Route::post('/store', [PhieuNhapController::class, 'store']);
         Route::put('/update', [PhieuNhapController::class, 'update']);
+        Route::put('/update/{id}', [PhieuNhapController::class, 'update']);
         Route::delete('/delete/{id}', [PhieuNhapController::class, 'delete']);
     });
 
