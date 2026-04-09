@@ -25,6 +25,7 @@ class SanPhamUpDateRequest extends FormRequest
             'gia_ban_mac_dinh'    => 'required|numeric|min:0',
             'ton_toi_thieu'       => 'required|integer|min:0',
             'trang_thai'          => 'required|in:0,1',
+            'id_kho'              => 'required|exists:khos,id',
             'id_loai_san_pham'    => 'required|exists:loai_san_phams,id',
             'mo_ta'               => 'nullable|string',
         ];
@@ -36,6 +37,8 @@ class SanPhamUpDateRequest extends FormRequest
             'id.required'           => 'ID không được để trống',
             'id.exists'             => 'ID không tồn tại',
             'ten_san_pham.required' => 'Tên sản phẩm không được để trống',
+            'id_kho.required'       => 'Vui lòng chọn kho',
+            'id_kho.exists'         => 'Kho không tồn tại',
         ];
     }
 }

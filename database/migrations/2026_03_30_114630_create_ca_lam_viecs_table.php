@@ -17,8 +17,8 @@ return new class extends Migration
             $table->dateTime('gio_mo');
             $table->dateTime('gio_dong')->nullable();
             $table->double('tien_dau_ca')->default(0);
-            $table->double('tien_ket_ca')->default(0);
-            $table->double('chenh_lech')->default(0);
+            $table->double('tien_ket_ca')->default(0)->nullable();
+            $table->double('chenh_lech')->default(0)->nullable();
             $table->text('ghi_chu')->nullable();
             $table->integer('trang_thai')->default(1);
             $table->timestamps();
