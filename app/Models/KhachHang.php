@@ -18,6 +18,8 @@ class KhachHang extends Model
         'dia_chi',
         'diem_tich_luy',
         'ghi_chu',
+        'password',
+        'hash_password',
         'trang_thai',
     ];
 }

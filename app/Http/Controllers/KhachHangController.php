@@ -28,6 +28,8 @@ class KhachHangController extends Controller
             'dia_chi'       => $request->dia_chi,
             'diem_tich_luy' => $request->diem_tich_luy,
             'ghi_chu'       => $request->ghi_chu,
+            'password'      => bcrypt($request->password),
+            'hash_password' => \Illuminate\Support\Facades\Hash::make($request->password),
             'trang_thai'    => $request->trang_thai,
         ]);
         return response()->json([
@@ -39,19 +41,25 @@ class KhachHangController extends Controller
 
     public function update(KhachHangUpDateRequest $request)
     {
-        $data = KhachHang::where('id', $request->id)
-            ->update([
-                'ho_ten'        => $request->ho_ten,
-                'so_dien_thoai' => $request->so_dien_thoai,
-                'email'         => $request->email,
-                'dia_chi'       => $request->dia_chi,
-                'diem_tich_luy' => $request->diem_tich_luy,
-                'ghi_chu'       => $request->ghi_chu,
-                'trang_thai'    => $request->trang_thai,
-            ]);
+        $updateData = [
+            'ho_ten'        => $request->ho_ten,
+            'so_dien_thoai' => $request->so_dien_thoai,
+            'email'         => $request->email,
+            'dia_chi'       => $request->dia_chi,
+            'diem_tich_luy' => $request->diem_tich_luy,
+            'ghi_chu'       => $request->ghi_chu,
+            'trang_thai'    => $request->trang_thai,
+        ];
+
+        if ($request->filled('password')) {
+            $updateData['password']      = bcrypt($request->password);
+            $updateData['hash_password'] = \Illuminate\Support\Facades\Hash::make($request->password);
+        }
+
+        KhachHang::where('id', $request->id)->update($updateData);
+
         return response()->json([
             'status' => 1,
-            'data'   => $data,
             'message' => 'Cập nhật khách hàng thành công',
         ], 200);
     }

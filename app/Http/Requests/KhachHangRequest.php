@@ -20,6 +20,7 @@ class KhachHangRequest extends FormRequest
             'dia_chi'       => 'nullable|max:255',
             'diem_tich_luy' => 'required|integer',
             'ghi_chu'       => 'nullable',
+            'password'      => 'required|min:6',
             'trang_thai'    => 'required|integer|in:0,1',
         ];
     }

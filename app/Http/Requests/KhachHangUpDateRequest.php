@@ -20,6 +20,7 @@ class KhachHangUpDateRequest extends FormRequest
             'email'         => 'nullable|email|max:255',
             'dia_chi'       => 'nullable|max:255',
             'ghi_chu'       => 'nullable',
+            'password'      => 'nullable|min:6',
             'trang_thai'    => 'required|integer|in:0,1',
         ];
     }

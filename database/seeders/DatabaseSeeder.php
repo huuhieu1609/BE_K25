@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             KhachHangSeeder::class,
             NhaCungCapSeeder::class,
             NhanVienSeeder::class,
+            CaLamViecSeeder::class,
         ]);
     }
 }
