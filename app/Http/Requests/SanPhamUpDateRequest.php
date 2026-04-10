@@ -19,7 +19,7 @@ class SanPhamUpDateRequest extends FormRequest
             'hinh_anh'            => 'nullable|string',
             'don_vi_tinh'         => 'nullable|string',
             'quan_ly_lo'          => 'required|in:0,1',
-            'quan_ly_serial'      => 'required|in:0,1',
+            'quan_ly_serial'      => 'required',
             'thue_vat'            => 'required|numeric|min:0',
             'gia_nhap_mac_dinh'   => 'required|numeric|min:0',
             'gia_ban_mac_dinh'    => 'required|numeric|min:0',

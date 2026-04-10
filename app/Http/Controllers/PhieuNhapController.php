@@ -13,24 +13,46 @@ class PhieuNhapController extends Controller
 {
     public function index()
     {
-        $phieuNhap = PhieuNhap::join('chi_tiet_phieu_nhaps', 'phieu_nhaps.id', '=', 'chi_tiet_phieu_nhaps.id_phieu_nhap')
+        $phieuNhaps = PhieuNhap::join('khos', 'phieu_nhaps.id_kho', '=', 'khos.id')
             ->join('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
-            ->join('san_phams', 'chi_tiet_phieu_nhaps.id_san_pham', '=', 'san_phams.id')
-            ->select('phieu_nhaps.*', 'chi_tiet_phieu_nhaps.*', 'san_phams.*')
+            ->join('nhan_viens', 'phieu_nhaps.id_nhan_vien', '=', 'nhan_viens.id')
+            ->select(
+                'phieu_nhaps.*',
+                'khos.ten as ten_kho',
+                'nha_cung_caps.ten as ten_nha_cung_cap',
+                'nhan_viens.ho_va_ten as ten_nhan_vien'
+            )
             ->get();
 
+        foreach ($phieuNhaps as $phieu) {
+            $chiTiet = \App\Models\ChiTietPhieuNhap::where('id_phieu_nhap', $phieu->id)
+                ->join('san_phams', 'chi_tiet_phieu_nhaps.id_san_pham', '=', 'san_phams.id')
+                ->select('chi_tiet_phieu_nhaps.so_luong', 'san_phams.ten_san_pham')
+                ->get();
+            
+            $tenSanPhams = [];
+            $tongSoLuong = 0;
+            foreach ($chiTiet as $ct) {
+                $tenSanPhams[] = $ct->ten_san_pham;
+                $tongSoLuong += $ct->so_luong;
+            }
+            
+            $phieu->danh_sach_san_pham = implode(', ', $tenSanPhams);
+            $phieu->tong_so_luong_san_pham = $tongSoLuong;
+            $phieu->don_gia = 0;
+        }
 
         return response()->json([
             'status' => 1,
-            'data'   => $phieuNhap,
+            'data'   => $phieuNhaps,
         ], 200);
     }
 
     public function chiTietPhieuNhap($id)
     {
-        $phieuNhap = PhieuNhap::join('khos', 'phieu_nhaps.id_kho', '=', 'khos.id')
-            ->join('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
-            ->join('nhan_viens', 'phieu_nhaps.id_nhan_vien', '=', 'nhan_viens.id')
+        $phieuNhap = PhieuNhap::leftJoin('khos', 'phieu_nhaps.id_kho', '=', 'khos.id')
+            ->leftJoin('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
+            ->leftJoin('nhan_viens', 'phieu_nhaps.id_nhan_vien', '=', 'nhan_viens.id')
             ->select(
                 'phieu_nhaps.*',
                 'khos.ten as ten_kho',
@@ -92,18 +114,15 @@ class PhieuNhapController extends Controller
                     'id' => $phieuNhap->id_nhan_vien,
                     'ten' => $phieuNhap->ten_nhan_vien,
                 ],
-
+                'chi_tiet' => $chiTiet,
             ],
-            'chi_tiet' => $chiTiet,
         ], 200);
     }
 
-    public function create(PhieuNhapRequest $request)
-    {
-        return $this->store($request);
-    }
 
-    public function store(PhieuNhapRequest $request)
+
+
+    public function create(PhieuNhapRequest $request)
     {
         $phieuNhap = PhieuNhap::create([
             'id_kho' => $request->id_kho,
@@ -158,10 +177,8 @@ class PhieuNhapController extends Controller
         ], 200);
     }
 
-    public function update(PhieuNhapUpDateRequest $request, $id = null)
+    public function update(PhieuNhapUpDateRequest $request, $id)
     {
-        $id = $id ?? $request->id;
-
         $phieuNhap = PhieuNhap::find($id);
 
         if (!$phieuNhap) {
@@ -171,7 +188,6 @@ class PhieuNhapController extends Controller
             ], 404);
         }
 
-        // 1. Update phiếu nhập
         $phieuNhap->update([
             'id_kho' => $request->id_kho,
             'id_nha_cung_cap' => $request->id_nha_cung_cap,
@@ -185,12 +201,9 @@ class PhieuNhapController extends Controller
             'ghi_chu' => $request->ghi_chu ?? null,
         ]);
 
-        // 2. Xóa chi tiết cũ
         ChiTietPhieuNhap::where('id_phieu_nhap', $id)->delete();
 
         $tongTienHang = 0;
-
-        // 3. Thêm lại chi tiết
         foreach ($request->chi_tiet as $item) {
             $thanhTien = $item['so_luong'] * $item['don_gia'];
 
@@ -209,7 +222,7 @@ class PhieuNhapController extends Controller
             $tongTienHang += $thanhTien;
         }
 
-        // 4. Cập nhật tổng tiền
+
         $tongThanhToan = $tongTienHang
             - $phieuNhap->chiet_khau
             + $phieuNhap->thue_vat;

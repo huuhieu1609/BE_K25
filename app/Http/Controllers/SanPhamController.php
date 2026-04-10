@@ -14,14 +14,13 @@ class SanPhamController extends Controller
 {
     public function index()
     {
-        $data = SanPham::join('loai_san_phams', 'san_phams.id_loai_san_pham', '=', 'loai_san_phams.id')
-            ->join('ton_khos', 'san_phams.id', '=', 'ton_khos.id_san_pham')
-            ->join('khos', 'ton_khos.id_kho', '=', 'khos.id')
-
+        $data = SanPham::leftJoin('loai_san_phams', 'san_phams.id_loai_san_pham', '=', 'loai_san_phams.id')
+            ->leftJoin('ton_khos', 'san_phams.id', '=', 'ton_khos.id_san_pham')
+            ->leftJoin('khos', 'ton_khos.id_kho', '=', 'khos.id')
+            
             ->select('san_phams.*', 'loai_san_phams.ten', 'khos.ten as ten_kho', 'ton_khos.so_luong')
             ->get();
-
-
+            
         return response()->json([
             'status' => 1,
             'data'   => $data,
@@ -52,8 +51,7 @@ class SanPhamController extends Controller
             'so_luong' => 0,
             'trang_thai' => 1,
         ]);
-
-
+        
 
         return response()->json([
             'status' => 1,
