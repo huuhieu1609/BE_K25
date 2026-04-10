@@ -93,17 +93,15 @@ class PhieuNhapController extends Controller
                     'ten' => $phieuNhap->ten_nhan_vien,
                 ],
 
+
             ],
             'chi_tiet' => $chiTiet,
         ], 200);
     }
 
-    public function create(PhieuNhapRequest $request)
-    {
-        return $this->store($request);
-    }
 
-    public function store(PhieuNhapRequest $request)
+
+    public function create(PhieuNhapRequest $request)
     {
         $phieuNhap = PhieuNhap::create([
             'id_kho' => $request->id_kho,
@@ -158,9 +156,9 @@ class PhieuNhapController extends Controller
         ], 200);
     }
 
-    public function update(PhieuNhapUpDateRequest $request, $id = null)
+    public function update(PhieuNhapUpDateRequest $request, $id)
     {
-        $id = $id ?? $request->id;
+        
 
         $phieuNhap = PhieuNhap::find($id);
 
@@ -171,7 +169,6 @@ class PhieuNhapController extends Controller
             ], 404);
         }
 
-        // 1. Update phiếu nhập
         $phieuNhap->update([
             'id_kho' => $request->id_kho,
             'id_nha_cung_cap' => $request->id_nha_cung_cap,
@@ -181,16 +178,14 @@ class PhieuNhapController extends Controller
             'chiet_khau' => $request->chiet_khau ?? 0,
             'thue_vat' => $request->thue_vat ?? 0,
             'da_thanh_toan' => $request->da_thanh_toan ?? 0,
-            'trang_thai' => $request->trang_thai ?? 1,
+            'trang_thai' => $request->trang_thai,
             'ghi_chu' => $request->ghi_chu ?? null,
         ]);
 
-        // 2. Xóa chi tiết cũ
         ChiTietPhieuNhap::where('id_phieu_nhap', $id)->delete();
 
         $tongTienHang = 0;
 
-        // 3. Thêm lại chi tiết
         foreach ($request->chi_tiet as $item) {
             $thanhTien = $item['so_luong'] * $item['don_gia'];
 

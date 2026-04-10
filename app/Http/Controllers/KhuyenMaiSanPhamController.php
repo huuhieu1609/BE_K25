@@ -12,7 +12,10 @@ class KhuyenMaiSanPhamController extends Controller
 {
     public function index()
     {
-        $data = KhuyenMaiSanPham::all();
+        $data = KhuyenMaiSanPham::join('khuyen_mais', 'khuyen_mai_san_phams.id_khuyen_mai', '=', 'khuyen_mais.id')
+            ->join('san_phams', 'khuyen_mai_san_phams.id_san_pham', '=', 'san_phams.id')
+            ->select('khuyen_mai_san_phams.*', 'khuyen_mais.ten as ten_khuyen_mai', 'san_phams.ten_san_pham')
+            ->get();
         return response()->json([
             'status' => 1,
             'data'   => $data,
