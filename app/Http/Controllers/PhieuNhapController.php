@@ -13,10 +13,18 @@ class PhieuNhapController extends Controller
 {
     public function index()
     {
-        $phieuNhap = PhieuNhap::join('chi_tiet_phieu_nhaps', 'phieu_nhaps.id', '=', 'chi_tiet_phieu_nhaps.id_phieu_nhap')
-            ->join('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
-            ->join('san_phams', 'chi_tiet_phieu_nhaps.id_san_pham', '=', 'san_phams.id')
-            ->select('phieu_nhaps.*', 'chi_tiet_phieu_nhaps.*', 'san_phams.*')
+        $phieuNhap = PhieuNhap::leftJoin('nha_cung_caps', 'phieu_nhaps.id_nha_cung_cap', '=', 'nha_cung_caps.id')
+            ->leftJoin('khos', 'phieu_nhaps.id_kho', '=', 'khos.id')
+            ->leftJoin('nhan_viens', 'phieu_nhaps.id_nhan_vien', '=', 'nhan_viens.id')
+            ->leftJoin('chi_tiet_phieu_nhaps', 'phieu_nhaps.id', '=', 'chi_tiet_phieu_nhaps.id_phieu_nhap')
+            ->leftJoin('san_phams', 'chi_tiet_phieu_nhaps.id_san_pham', '=', 'san_phams.id')
+            ->select(
+                'phieu_nhaps.*',
+                'nha_cung_caps.ten as ten_nha_cung_cap',
+                'khos.ten as ten_kho',
+                'nhan_viens.ho_va_ten as ten_nhan_vien',
+                'san_phams.ten_san_pham'
+            )
             ->get();
 
 

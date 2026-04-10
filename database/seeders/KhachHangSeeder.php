@@ -6,7 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Hash;
 
 class KhachHangSeeder extends Seeder
@@ -15,6 +15,7 @@ class KhachHangSeeder extends Seeder
 
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
         DB::table('khach_hangs')->delete();
 
         DB::table('khach_hangs')->insert([
@@ -89,5 +90,7 @@ class KhachHangSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ],
         ]);
+
+        Schema::enableForeignKeyConstraints();
     }
 }

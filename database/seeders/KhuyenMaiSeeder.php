@@ -16,7 +16,7 @@ class KhuyenMaiSeeder extends Seeder
     {
         Schema::disableForeignKeyConstraints();
 
-        DB::table('khuyen_mais')->truncate();
+        DB::table('khuyen_mais')->delete();
 
         $now = Carbon::now();
 

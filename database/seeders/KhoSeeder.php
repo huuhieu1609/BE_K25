@@ -16,7 +16,7 @@ class KhoSeeder extends Seeder
     {
         Schema::disableForeignKeyConstraints();
 
-        DB::table('khos')->truncate();
+        DB::table('khos')->delete();
 
         DB::table('khos')->insert([
             [

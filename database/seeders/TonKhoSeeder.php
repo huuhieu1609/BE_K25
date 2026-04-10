@@ -16,7 +16,7 @@ class TonKhoSeeder extends Seeder
     {
         Schema::disableForeignKeyConstraints();
 
-        DB::table('ton_khos')->truncate();
+        DB::table('ton_khos')->delete();
 
         $now = Carbon::now();
 

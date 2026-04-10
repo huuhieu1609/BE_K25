@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class NhaCungCapSeeder extends Seeder
 {
@@ -13,6 +14,7 @@ class NhaCungCapSeeder extends Seeder
 
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
         DB::table('nha_cung_caps')->delete();
 
         DB::table('nha_cung_caps')->insert([
@@ -72,5 +74,7 @@ class NhaCungCapSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ],
         ]);
+
+        Schema::enableForeignKeyConstraints();
     }
 }

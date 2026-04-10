@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class LoaiSanPhamSeeder extends Seeder
 {
@@ -13,6 +14,7 @@ class LoaiSanPhamSeeder extends Seeder
 
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
         DB::table('loai_san_phams')->delete();
 
         DB::table('loai_san_phams')->insert([
@@ -57,5 +59,7 @@ class LoaiSanPhamSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ],
         ]);
+
+        Schema::enableForeignKeyConstraints();
     }
 }

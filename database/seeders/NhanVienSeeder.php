@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Hash;
 
 class NhanVienSeeder extends Seeder
@@ -15,7 +16,7 @@ class NhanVienSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Schema::disableForeignKeyConstraints();
         DB::table('nhan_viens')->delete();
 
         DB::table('nhan_viens')->insert([
@@ -65,5 +66,7 @@ class NhanVienSeeder extends Seeder
                 'updated_at' => now(),
             ],
         ]);
+
+        Schema::enableForeignKeyConstraints();
     }
 }

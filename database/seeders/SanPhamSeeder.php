@@ -16,7 +16,7 @@ class SanPhamSeeder extends Seeder
     {
         Schema::disableForeignKeyConstraints();
 
-        DB::table('san_phams')->truncate();
+        DB::table('san_phams')->delete();
 
         DB::table('san_phams')->insert([
             [

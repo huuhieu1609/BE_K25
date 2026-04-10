@@ -6,14 +6,15 @@ use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class ChucVuSeeder extends Seeder
 {
 
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
         DB::table('chuc_vus')->delete();
-
         DB::table('chuc_vus')->insert([
             [
                 'id' => 1,
@@ -70,5 +71,7 @@ class ChucVuSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ],
         ]);
+
+        Schema::enableForeignKeyConstraints();
     }
 }
