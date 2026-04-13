@@ -12,7 +12,7 @@ class KhachHangController extends Controller
 {
     public function index()
     {
-        $data = KhachHang::all();
+        $data = KhachHang::select('id', 'ho_ten', 'so_dien_thoai', 'email', 'dia_chi', 'trang_thai')->get();
         return response()->json([
             'status' => 1,
             'data'   => $data,
@@ -93,6 +93,21 @@ class KhachHangController extends Controller
         return response()->json([
             'status' => 1,
             'message' => 'Cập nhật trạng thái khách hàng thành công',
+        ], 200);
+    }
+
+    public function timKiem(Request $request)
+    {
+        $data = KhachHang::where('so_dien_thoai',  $request->so_dien_thoai)->first();
+        if (!$data) {
+            return response()->json([
+                'status' => 0,
+                'message' => 'Không tìm thấy khách hàng',
+            ], 200);
+        }
+        return response()->json([
+            'status' => 1,
+            'data'   => $data->only(['id', 'ho_ten', 'so_dien_thoai', 'email', 'dia_chi', 'trang_thai']),
         ], 200);
     }
 }

@@ -73,6 +73,7 @@ Route::prefix('/admin')->middleware('')->group(function () {
         Route::put('/update', [KhachHangController::class, 'update']);
         Route::delete('/delete/{id}', [KhachHangController::class, 'delete']);
         Route::patch('/change-status', [KhachHangController::class, 'changeStatus']);
+        Route::post('/tim-kiem', [KhachHangController::class, 'timKiem']);
     });
 
     Route::prefix('khuyen-mai')->group(function () {
