@@ -6,6 +6,8 @@ use App\Http\Requests\PhieuNhapRequest;
 use App\Http\Requests\PhieuNhapUpDateRequest;
 use App\Models\ChiTietPhieuNhap;
 use App\Models\PhieuNhap;
+use App\Models\SanPham;
+use App\Models\TonKho;
 use Illuminate\Http\Request;
 
 class PhieuNhapController extends Controller
@@ -128,6 +130,9 @@ class PhieuNhapController extends Controller
             'ghi_chu' => $request->ghi_chu_san_pham ?? null,
         ]);
 
+        TonKho::where('id_san_pham', $request->id_san_pham)->where('id_kho', $request->id_kho)->update([
+            'so_luong' => $request->so_luong,
+        ]);
         return response()->json([
             'status' => 1,
             'data' => ['id' => $phieuNhap->id],
@@ -183,6 +188,15 @@ class PhieuNhapController extends Controller
             'thue_vat' => $request->thue_vat ?? 0,
             'thanh_tien' => $tongTienHang,
             'ghi_chu' => $request->ghi_chu_san_pham ?? null,
+        ]);
+
+        // SanPham::where('id', $request->id_san_pham)->update([
+        //     'gia_nhap_mac_dinh' => $request->don_gia,
+
+        // ]);
+
+        TonKho::where('id_san_pham', $request->id_san_pham)->where('id_kho', $request->id_kho)->update([
+            'so_luong' => $request->so_luong,
         ]);
 
         return response()->json([
